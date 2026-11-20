@@ -18,6 +18,7 @@ CooldownTimeline tracks your ability cooldowns as moving icons along a timeline 
 - **Group play tools** — a Caster lane for other players' cooldowns, a Ready frame that shows every cooldown you pin, a Fight Timeline, a Burst pack for lust, Sated, trinkets and a potion, and a strip on your cooldown showing who you gave an external to
 - **Easy start** — a short tour on first install, a Simple tab, and Starter, Healer, Tank and DPS setups you can preview and keep or undo
 - **Ready alerts** — sound, flash and highlight when something comes off cooldown; each spell can have its own sound, or say its name out loud
+- **The original looks** — eight highlight effects for the spells you mark Highlight (Glow, Pulse, Border, Border Pulse, Bounce, Shake, Scale, Flash Icon) with an Effect speed slider and round versions for round Masque skins, a Finish effect when an icon reaches the Ready end, a Show and hide tab on every frame, and up to five split marks per lane
 - **Internal cooldown (ICD) and custom cooldowns** — add anything not auto-detected, including aura-triggered custom timers
 - **Shared cooldown handling** — optionally tracks abilities that lock each other out
 - **Lane tracking** — GCD, health, class power, combo points, mana/energy ticks, swing timers drawn on the lane bar
