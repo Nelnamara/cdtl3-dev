@@ -747,7 +747,9 @@ local defaults = {
 
 			-- CombatTimers.lua: on for everyone since 3.1.0 (the owner's call), with a notice on the
 			-- first login after the update. Blizzard's Tracked Bars stay visible unless the player hides them.
-			combatTimers = { enabled = true, hideBlizzardBars = false },
+			combatTimers = { enabled = true, hideBlizzardBars = false,
+				-- Global › Blizzard's Cooldown Manager: hide its other frames too (CombatTimers.lua)
+				hideEssential = false, hideUtility = false, hideBuffIcons = false },
 
 			-- FightTimeline.lua: off until switched on. flag1..3 are seconds into the fight (0 = no flag).
 			fightTimeline = {

@@ -1,5 +1,9 @@
 # CooldownTimeline 3
 
+## Unreleased
+
+- Global › Blizzard's Cooldown Manager: hide any of its four frames to clear your screen (Essential cooldowns, Utility cooldowns, Tracked Buffs, Tracked Bars), each with its own checkbox. A hidden frame keeps working underneath, and unticking brings back Blizzard's own opacity. Hide Tracked Bars now works whether combat timers are on or off
+
 ## v3.3.0
 
 - The original looks are back: eight highlight effects for spells you mark Highlight in Filters (Lanes › Icons › Highlight Style): Glow, Pulse, Border, Border Pulse, Bounce, Shake, Scale and Flash Icon. Pulse, Bounce, Shake and Scale return from the original Cooldown Timeline, and Border Flash is called Border Pulse again

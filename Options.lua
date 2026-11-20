@@ -1025,28 +1025,106 @@ function CDTL3:GetMainOptions()
 								end
 							end,
 					},
-					combatTimersHideBars = {
-						name = L["Hide Blizzard's Tracked Bars"],
-						desc = L["Blizzard's bars must stay on to feed CDTL3; this makes them invisible."],
+					cooldownManagerHeader = {
+						name = L["Blizzard's Cooldown Manager"],
 						order = 351,
+						type = "header",
+						hidden = function(info)
+								local CT = CDTL3.CombatTimers
+								return not (CT and CT:Available())
+							end,
+					},
+					cooldownManagerText = {
+						name = L["Hide any of its frames to clear your screen. A hidden frame keeps working underneath, and unticking it brings back Blizzard's own opacity. A change made in combat waits until combat ends."],
+						order = 351.1,
+						type = "description",
+						width = "full",
+						hidden = function(info)
+								local CT = CDTL3.CombatTimers
+								return not (CT and CT:Available())
+							end,
+					},
+					cooldownManager_hideEssential = {
+						name = L["Hide Essential cooldowns"],
+						desc = L["Blizzard's main row of spell icons"],
+						order = 351.2,
 						type = "toggle",
 						width = "full",
 						hidden = function(info)
 								local CT = CDTL3.CombatTimers
 								return not (CT and CT:Available())
 							end,
-						disabled = function(info)
-								local CT = CDTL3.CombatTimers
-								return not (CT and CT:Enabled())
+						get = function(info)
+								local ct = CDTL3.db.profile.global["combatTimers"]
+								return ct and ct["hideEssential"] or false
 							end,
-						get = function(info, index)
+						set = function(info, val)
+								local CT = CDTL3.CombatTimers
+								if CT then
+									CT:SetHideViewer("hideEssential", val)
+								end
+							end,
+					},
+					cooldownManager_hideUtility = {
+						name = L["Hide Utility cooldowns"],
+						desc = L["Blizzard's second, smaller row of spell icons"],
+						order = 351.3,
+						type = "toggle",
+						width = "full",
+						hidden = function(info)
+								local CT = CDTL3.CombatTimers
+								return not (CT and CT:Available())
+							end,
+						get = function(info)
+								local ct = CDTL3.db.profile.global["combatTimers"]
+								return ct and ct["hideUtility"] or false
+							end,
+						set = function(info, val)
+								local CT = CDTL3.CombatTimers
+								if CT then
+									CT:SetHideViewer("hideUtility", val)
+								end
+							end,
+					},
+					cooldownManager_hideBuffIcons = {
+						name = L["Hide Tracked Buffs"],
+						desc = L["Blizzard's buff icons"],
+						order = 351.4,
+						type = "toggle",
+						width = "full",
+						hidden = function(info)
+								local CT = CDTL3.CombatTimers
+								return not (CT and CT:Available())
+							end,
+						get = function(info)
+								local ct = CDTL3.db.profile.global["combatTimers"]
+								return ct and ct["hideBuffIcons"] or false
+							end,
+						set = function(info, val)
+								local CT = CDTL3.CombatTimers
+								if CT then
+									CT:SetHideViewer("hideBuffIcons", val)
+								end
+							end,
+					},
+					cooldownManager_hideBlizzardBars = {
+						name = L["Hide Tracked Bars"],
+						desc = L["Blizzard's buff bars. They must stay on in the game's settings to feed CDTL3's combat timers; this makes them invisible"],
+						order = 351.5,
+						type = "toggle",
+						width = "full",
+						hidden = function(info)
+								local CT = CDTL3.CombatTimers
+								return not (CT and CT:Available())
+							end,
+						get = function(info)
 								local ct = CDTL3.db.profile.global["combatTimers"]
 								return ct and ct["hideBlizzardBars"] or false
 							end,
 						set = function(info, val)
 								local CT = CDTL3.CombatTimers
 								if CT then
-									CT:SetHideBlizzardBars(val)
+									CT:SetHideViewer("hideBlizzardBars", val)
 								end
 							end,
 					},
