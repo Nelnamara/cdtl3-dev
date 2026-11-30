@@ -1,8 +1,37 @@
 # Scope: keeping timers moving while values are secret (Midnight 12.x / WoW: Forever)
 
-Status: **scoped, not started.** Written 2026-10-07 against the Blizzard API docs for
-Retail 12.1.0 (build 69933) and WoW: Forever 1.60.1 (build 70245). Items marked
-*unverified* must be proven in-game before anything is built on them.
+Status: **done. Shipped in 3.1.0 as Combat timers** (`CombatTimers.lua`, on by default on Retail and
+WoW: Forever). This page is the plan as written on 2026-10-07 against the Blizzard API docs for Retail
+12.1.0 (build 69933) and WoW: Forever 1.60.1 (build 70245); what was built, and how it differs from the
+plan, is in "Outcome" below. The as-built specs are `docs/combat-timers-spec.md` and
+`docs/combat-timers-build2-spec.md`; the probe results are in `docs/cooldown-manager-scope.md`.
+
+## Outcome (updated 2026-11-29)
+
+- **Phase 0** was answered by two in-game probe runs on Forever (`Probe.lua`, removed in 3.1.0, in main's history; results in `docs/probe-results/`),
+  not by the `/cdtl3 secrettest` spike: icons do ride a StatusBar fed a hidden value from addon code,
+  curves feed `SetValue`, and duration objects are fetched anew on each cooldown event. The spike
+  branches (`forever-3.0.8`, `secret-timers`) were never merged and were deleted on 2026-11-29
+  (kept in the owner's local backup).
+- **Phase 1 shipped in 3.1.0**: spell icons slide, bars drain and `[cd.time]`-only texts count down in
+  combat from the game's own timer, at the real (talented) length, and Ready follows `isActive`. Split
+  lanes use curves for spells. Grouped stacking leaves riding icons out in combat, as planned. Charges
+  are built and covered by `tools/tests/combattimers.lua`, but are the least proven part in game.
+- **Phase 2 changed**: instead of Blizzard's `NeverSecret` whitelist, buffs the player adds to the
+  Cooldown Manager's **Tracked Bars** get the exact timer, copied from Blizzard's own bar (post-hooks);
+  Split (Time) lanes keep their shape for them (build 2). Every other buff uses the estimate from your
+  own cast, shown in dimmed text while it is one. Global › *Hide Blizzard's Tracked Bars* hides
+  Blizzard's bars while they keep feeding CDTL3.
+- **Phase 3** (exact buff bars on Blizzard's AuraContainer) was not built: the Tracked Bars mirror
+  gives exact buff timers on the lanes themselves.
+- **Still not possible**, as this page found: item cooldowns in combat (no duration API for items) and
+  exact timers for buffs outside Tracked Bars. An icon text with more than the `[cd.time]` tag keeps
+  the estimate.
+- **Since then**: 3.2.2 fixed bordered icons throwing hidden-size errors while riding (GitHub issue 9).
+
+## The plan as written (2026-10-07)
+
+Items marked *unverified* below were to be proven in-game before anything was built on them.
 
 ## The problem today
 
