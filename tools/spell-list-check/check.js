@@ -11,7 +11,7 @@ const HERE = __dirname;
 const CACHE = path.join(HERE, 'cache');
 const { clients: CLIENTS } = JSON.parse(fs.readFileSync(path.join(HERE, 'builds.json'), 'utf8'));
 const TABLES = ['SpellName', 'SpellMisc', 'SpellCooldowns', 'SpellCategories', 'SpellCategory',
-	'SpellClassOptions', 'SkillLine', 'SkillLineAbility', 'SkillRaceClassInfo', 'Talent'];
+	'SpellClassOptions', 'SkillLine', 'SkillLineAbility', 'SkillRaceClassInfo', 'Talent', 'SpellDuration'];
 
 const STARTS_ON_EVENT = 0x02000000; // SpellMisc Attributes_0: the cooldown starts when the effect ends
 const PASSIVE = 0x00000040;
@@ -136,18 +136,21 @@ function singleClass(mask) {
 
 function loadGame(dir) {
 	const g = { name: new Map(), attr: new Map(), cd: new Map(), charges: new Map(), sla: new Map(),
-		talent: new Map(), pvp: new Set(), spec: new Map(), lineOwner: new Map() };
+		talent: new Map(), pvp: new Set(), spec: new Map(), lineOwner: new Map(), length: new Map() };
 
 	eachRow(dir, 'SpellName', (r) => g.name.set(int(r('ID')), r('Name_lang')));
 
 	// difficulty 0, else the lowest difficulty listed
 	const attrDiff = new Map();
+	const durations = new Map();
+	eachRow(dir, 'SpellDuration', (r) => durations.set(int(r('ID')), int(r('Duration'))));
 	eachRow(dir, 'SpellMisc', (r) => {
 		const id = int(r('SpellID'));
 		const d = int(r('DifficultyID'));
 		if (!attrDiff.has(id) || d < attrDiff.get(id)) {
 			attrDiff.set(id, d);
 			g.attr.set(id, u32(r('Attributes_0')));
+			g.length.set(id, durations.get(int(r('DurationIndex'))) || 0);
 		}
 	});
 	eachRow(dir, 'SpellCooldowns', (r) => {
@@ -274,6 +277,21 @@ function check(client, g, lists) {
 			const who = label(cls, e.id);
 			if (!g.name.has(e.id)) {
 				r.missing.push(`${e.id} ${e.name} [${who}]`);
+				continue;
+			}
+			// a buff (`buff = true`): bCD is its length, its talent belongs to the class, and the casts that
+			// start it are that class's spells
+			if (e.buff) {
+				if (g.name.get(e.id) !== e.name) r.name.push(`${e.id} ${e.name} [${who}]: game name "${g.name.get(e.id)}"`);
+				const len = g.length.get(e.id) || 0;
+				if (e.bCD !== len) r.bCD.push(`${e.id} ${e.name} [${who}]: buff, list ${e.bCD}, game length ${len}`);
+				if (!e.talent || !g.name.has(e.talent) || !owners(g, e.talent).some(([, c]) => c === cls)) {
+					r.removed.push(`${e.id} ${e.name} [${who}]: buff's talent ${e.talent} isn't a ${cls} talent`);
+				}
+				for (const n of e.startedBy || []) {
+					const ours = [...g.name].some(([sid, nm]) => nm === n && owners(g, sid).some(([, c]) => c === cls));
+					if (!ours) r.removed.push(`${e.id} ${e.name} [${who}]: started by "${n}", not a ${cls} spell`);
+				}
 				continue;
 			}
 			// still in SpellName but Blizzard took it off the class: nothing in the game data ties it to that class any more

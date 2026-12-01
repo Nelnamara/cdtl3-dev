@@ -2661,6 +2661,7 @@ function CDTL3:UNIT_SPELLCAST_SUCCEEDED(...)
 
 		local customFound = CheckCustomSpellTrigger(spellName, castGUID)
 		RestartBuffFromCast(spellName)
+		CDTL3:StartBuffFromCast(spellName)
 
 		if isKnown or isKnownOrOverridesKnown then
 			local s = CDTL3:GetSpellSettings(spellName, "spells")
