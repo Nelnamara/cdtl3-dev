@@ -40,6 +40,15 @@ local function entry(e)
 	if e.race then
 		parts[#parts + 1] = '"race":' .. str(e.race)
 	end
+	if e.buff then
+		parts[#parts + 1] = '"buff":true'
+		parts[#parts + 1] = '"talent":' .. (e.talent and tostring(e.talent) or "null")
+		local names = {}
+		for _, n in ipairs(e.startedBy or {}) do
+			names[#names + 1] = str(n)
+		end
+		parts[#parts + 1] = '"startedBy":[' .. table.concat(names, ",") .. ']'
+	end
 	return "{" .. table.concat(parts, ",") .. "}"
 end
 

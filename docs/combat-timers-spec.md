@@ -152,6 +152,7 @@ and ends the frame it stops (combat ends, setting off, spell finished).
 - Text: a `[cd.time]`-only template on a riding buff gets `FontString:SetFormattedText("%.0f", feed.value)`
   each frame; mixed templates keep the estimate.
 - **Hide Blizzard's Tracked Bars** (`hideBlizzardBars`, while the module is on): `BuffBarCooldownViewer:SetAlpha(0)`,
+- Since 3.3.x the hide covers all four Cooldown Manager frames (Global › Blizzard's Cooldown Manager: `hideEssential`, `hideUtility`, `hideBuffIcons`, `hideBlizzardBars`, `CT:SetHideViewer`), each independent of whether the module is on.
   applied out of combat (defer to `PLAYER_REGEN_ENABLED` if `InCombatLockdown()`), and re-applied after
   Edit Mode resets it (post-hook the viewer's `UpdateSystemSettingOpacity` if it exists). Turning it off
   restores Blizzard's own opacity (`viewer:UpdateSystemSettingOpacity()` in a pcall, else `SetAlpha(1)`).

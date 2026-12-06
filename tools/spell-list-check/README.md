@@ -22,6 +22,9 @@ For each client in `builds.json` it:
      looks spells up by English name);
    - **bCD mismatches**: list `bCD` differs from max(`RecoveryTime`, `CategoryRecoveryTime`)
      in `SpellCooldowns` (difficulty 0), in milliseconds;
+   - for a buff entry (`buff = true`, WoW: Forever's Gore Drinker), `bCD` is checked against the
+     buff's length (`SpellDuration` through `SpellMisc.DurationIndex`) instead, its `talent` must be a
+     talent of that class (`TraitDefinition` on Forever) and each `startedBy` name one of its spells;
    - **oaf mismatches**: list `oaf` differs from bit `0x02000000` of
      `SpellMisc.Attributes_0`, the "cooldown starts when the effect ends" flag;
    - **on-event spells not listed**: class, pet and racial spells (skill lines, talents,

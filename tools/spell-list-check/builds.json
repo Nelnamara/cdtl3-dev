@@ -12,9 +12,9 @@
 			"key": "forever",
 			"name": "WoW: Forever",
 			"interface": 16001,
-			"build": "1.60.1.70888",
+			"build": "1.60.1.71139",
 			"classes": ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"],
-			"extraTables": ["TalentTab"]
+			"extraTables": ["TalentTab", "TraitDefinition"]
 		},
 		{
 			"key": "tbc",

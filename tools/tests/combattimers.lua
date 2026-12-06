@@ -172,6 +172,12 @@ if FULL then
 	BuffBarCooldownViewer.OnAcquireItemFrame = function() end
 	BuffBarCooldownViewer.GetItemFrames = function() return { ITEM } end
 	BuffBarCooldownViewer.UpdateSystemSettingOpacity = function(self) self:SetAlpha(0.8) end
+	-- the Cooldown Manager's other three frames (Global › Blizzard's Cooldown Manager hides them too)
+	for _, n in ipairs({ "EssentialCooldownViewer", "UtilityCooldownViewer", "BuffIconCooldownViewer" }) do
+		local v = CreateFrame("Frame", n)
+		v.UpdateSystemSettingOpacity = function(self) self:SetAlpha(0.9) end
+		_G[n] = v
+	end
 end
 
 CDTL3DB = { profileKeys = { ["Tester - Realm"] = "Default" }, profiles = { Default = {} } }
@@ -809,6 +815,49 @@ RunOnUpdate(0.05, 4)
 check("after combat: applied", BuffBarCooldownViewer:GetAlpha() == 0.8)
 CT:SetHideBlizzardBars(true)
 
+-- the Cooldown Manager's other frames: one checkbox each, the same way
+print("[cooldown manager frames " .. FLAVOR .. "]")
+local VIEW = { hideEssential = "EssentialCooldownViewer", hideUtility = "UtilityCooldownViewer", hideBuffIcons = "BuffIconCooldownViewer" }
+for key, name in pairs(VIEW) do
+	check(name .. ": shown at login, its checkbox off", g.combatTimers[key] == false and _G[name]:GetAlpha() == 1, tostring(_G[name]:GetAlpha()))
+end
+_G["EssentialCooldownViewer"]:SetAlpha(0.9)
+CT:SetHideViewer("hideEssential", true)
+check("Hide Essential cooldowns: that frame at alpha 0, the other two untouched", EssentialCooldownViewer:GetAlpha() == 0
+	and UtilityCooldownViewer:GetAlpha() == 1 and BuffIconCooldownViewer:GetAlpha() == 1)
+EssentialCooldownViewer:UpdateSystemSettingOpacity()
+check("  re-hidden after Edit Mode resets its opacity", EssentialCooldownViewer:GetAlpha() == 0)
+CT:SetHideViewer("hideEssential", false)
+check("  unticked: Blizzard's own opacity back", EssentialCooldownViewer:GetAlpha() == 0.9, tostring(EssentialCooldownViewer:GetAlpha()))
+CT:SetHideViewer("hideUtility", true)
+CT:SetHideViewer("hideBuffIcons", true)
+check("Hide Utility cooldowns and Hide Tracked Buffs: both at alpha 0", UtilityCooldownViewer:GetAlpha() == 0 and BuffIconCooldownViewer:GetAlpha() == 0)
+LOCKDOWN = true
+CT:SetHideViewer("hideUtility", false)
+check("  in combat: the change waits", UtilityCooldownViewer:GetAlpha() == 0)
+LOCKDOWN = false
+RunOnUpdate(0.05, 4)
+check("  after combat: applied", UtilityCooldownViewer:GetAlpha() == 1)
+CT:SetHideViewer("hideBuffIcons", false)
+check("  Tracked Bars stay hidden throughout", BuffBarCooldownViewer:GetAlpha() == 0)
+local opts = CDTL3:GetFullOptions().args.global.args
+local function findArg(t, k)
+	if type(t) ~= "table" then return nil end
+	if t[k] then return t[k] end
+	for _, v in pairs(t) do
+		if type(v) == "table" then
+			local r = findArg(v.args, k)
+			if r then return r end
+		end
+	end
+end
+local cb = findArg(opts, "cooldownManager_hideUtility")
+check("Global › Blizzard's Cooldown Manager: four checkboxes", cb and findArg(opts, "cooldownManager_hideEssential") and findArg(opts, "cooldownManager_hideBuffIcons")
+	and findArg(opts, "cooldownManager_hideBlizzardBars") and cb.name == "Hide Utility cooldowns" and not cb.hidden({}))
+cb.set({}, true)
+check("  ticking one hides its frame", g.combatTimers.hideUtility == true and UtilityCooldownViewer:GetAlpha() == 0)
+cb.set({}, false)
+
 SPELLINFO[BUFF] = { "Test Shield", 136003 }
 SPELLINFO[6005] = { "Test Shield Linked", 136003 }
 check("BuffInTrackedBars: tracked buff true", CT:BuffInTrackedBars("Test Shield") == true)
@@ -1078,7 +1127,7 @@ poll(f, 0.5)
 check("spell riding before the switch", CT:Riding(f))
 CT:SetEnabled(false)
 check("off: nothing rides", not CT:Riding(f) and not CT:Riding(fb) and not f.icon.ctRiding)
-check("off: Blizzard's opacity back", BuffBarCooldownViewer:GetAlpha() == 0.8)
+check("off: the Hide Tracked Bars checkbox still decides (they stay hidden)", BuffBarCooldownViewer:GetAlpha() == 0)
 check("off: setting saved", g.combatTimers.enabled == false and CT:Enabled() == false)
 feed(ITEM, 0.1, 60, 58)
 poll(f, 0.1)
