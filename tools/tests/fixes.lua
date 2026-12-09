@@ -171,12 +171,16 @@ local castAt = NOW
 FireEvent("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-r", 880003)
 local t = CDTL3.spellCastTimes or {}
 check("player cast records spellCastTimes[cast id]", t[880003] == castAt, tostring(t[880003]))
-check("player cast records spellCastTimes[saved entry id]", t[880001] == castAt, tostring(t[880001]))
 local rf = liveFor("Ranked Bolt")
-check("player cast at rank 3 starts the rank-1 entry's icon", rf ~= nil and rf.data.id == 880001)
+local rs = CDTL3:GetSpellSettings("Ranked Bolt", "spells")
+check("player cast at rank 3: the rank-1 entry follows rank 3 (saved and live ids)",
+	rf ~= nil and rf.data.id == 880003 and rs ~= nil and rs.id == 880003,
+	string.format("live=%s saved=%s", tostring(rf and rf.data.id), tostring(rs and rs.id)))
+check("player cast records spellCastTimes[the entry's id]", rs ~= nil and t[rs.id] == castAt, tostring(rs and t[rs.id]))
+check("the entry's link follows the rank too", rs ~= nil and rs.link ~= nil and rs.link:find("880003", 1, true) ~= nil, tostring(rs and rs.link))
 if RETAILAPI and rf then
-	local s, d = CDTL3:GetSpellCooldown(880001)
-	check("secret fallback by the saved id: start = cast time, duration = base", s == castAt and d == 10, string.format("start=%s dur=%s", tostring(s), tostring(d)))
+	local s, d = CDTL3:GetSpellCooldown(880003)
+	check("secret fallback by the cast rank's id: start = cast time, duration = base", s == castAt and d == 10, string.format("start=%s dur=%s", tostring(s), tostring(d)))
 	RunOnUpdate(0.05, 60)
 	check("after 3 s the countdown reads ~7 s (not frozen, not ready early)", math.abs(rf.data.currentCD - 7) < 0.3, string.format("currentCD=%.2f", rf.data.currentCD))
 end
@@ -185,6 +189,34 @@ local castAt2 = NOW
 KNOWN[880001] = true
 FireEvent("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-r1", 880001)
 check("cast at the saved rank: spellCastTimes[id] = cast time", CDTL3.spellCastTimes[880001] == castAt2)
+check("a cast at rank 1 (a downrank) moves the entry back to rank 1", rs ~= nil and rs.id == 880001 and rf.data.id == 880001)
+dropLive("Ranked Bolt")
+
+-- Forever's new ranked spells keep a cooldown per rank (Shank: category 0 on both ranks): the rank-1
+-- id reports only the GCD while rank 2's 10 s run. Ready came after the GCD (CurseForge, 8 Dec 2026).
+print("[per-rank cooldowns " .. FLAVOR .. "]")
+SPELLINFO[881283] = { "Split Shank", 132323 }
+SPELLINFO[881549] = { "Split Shank", 132323 }
+KNOWN[881549] = true
+BASECD[881283], BASECD[881549] = 10000, 10000
+local castAt3 = NOW
+SPELLCD[881283] = RETAILAPI and { startTime = SECRET, duration = SECRET, isEnabled = true, isActive = true, isOnGCD = true }
+	or { startTime = NOW, duration = 1, isEnabled = true, isActive = true, isOnGCD = true }
+SPELLCD[881549] = RETAILAPI and { startTime = SECRET, duration = SECRET, isEnabled = true, isActive = true, isOnGCD = false }
+	or { startTime = NOW, duration = 10, isEnabled = true, isActive = true, isOnGCD = false }
+local shank = entry(881283, "Split Shank", { ME }, { bCD = 10000, rank = "1" })
+table.insert(spells, shank)
+FireEvent("UNIT_SPELLCAST_SUCCEEDED", "player", "Cast-s2", 881549)
+local sf = liveFor("Split Shank")
+check("rank-2 cast: the timer reads rank 2's cooldown", sf ~= nil and sf.data.id == 881549 and shank.id == 881549)
+-- the GCD is over: rank 1 reports nothing, rank 2 still runs
+RunOnUpdate(0.05, 30)
+SPELLCD[881283] = nil
+RunOnUpdate(0.05, 30)
+check("3 s after a rank-2 cast: still on its lane with ~7 s left (not Ready after the GCD)",
+	sf ~= nil and math.abs(sf.data.currentCD - 7) < 0.3, string.format("currentCD=%.2f castAt=%s", sf and sf.data.currentCD or -1, tostring(castAt3)))
+SPELLCD[881549] = nil
+dropLive("Split Shank")
 
 ---------------------------------------------------------------- 5. Clear Settings, shared entries
 print("[Clear Settings " .. FLAVOR .. "]")

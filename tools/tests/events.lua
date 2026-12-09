@@ -63,11 +63,12 @@ if PLAYER.class == "HUNTER" or PLAYER.class == "WARLOCK" then
 	FireEvent("UNIT_SPELLCAST_SUCCEEDED", "pet", "Cast-9", 17255)
 	local t = CDTL3.spellCastTimes or {}
 	check("pet cast records spellCastTimes[cast id]", t[17255] == castAt, tostring(t[17255]))
-	check("pet cast records spellCastTimes[saved entry id]", t[17253] == castAt, tostring(t[17253]))
+	check("the saved entry follows the cast rank (3.3.2)", entry.id == 17255, tostring(entry.id))
+	check("pet cast records spellCastTimes[saved entry id]", t[entry.id] == castAt, tostring(t[entry.id]))
 	local ef = CDTL3:GetExistingCooldown("Bite", "petspells")
-	check("pet cast starts the live cooldown", ef ~= nil)
+	check("pet cast starts the live cooldown, on the cast rank", ef ~= nil and ef.data.id == 17255)
 	if RETAILAPI and ef then
-		local s, d = CDTL3:GetSpellCooldown(17253)
+		local s, d = CDTL3:GetSpellCooldown(ef.data.id)
 		check("secret fallback: start = pet cast time, duration = base", s == castAt and d == 10, string.format("start=%s dur=%s", tostring(s), tostring(d)))
 		RunOnUpdate(0.05, 60)   -- 3 s, several 50-frame polls
 		check("after 3 s the countdown reads ~7 s (not restarted per poll)", math.abs(ef.data.currentCD - 7) < 0.3, string.format("currentCD=%.2f", ef.data.currentCD))
