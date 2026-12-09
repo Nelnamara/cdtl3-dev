@@ -46,7 +46,7 @@ local CT = CDTL3.CombatTimers
 local available = CT and CT:Available()
 
 print("[version " .. FLAVOR .. "]")
-check("version is 3.3.1", CDTL3.version == "3.3.1")
+check("version is 3.3.2", CDTL3.version == "3.3.2")
 check("notice version is 3.3 (the window opens once on every client for anyone who last saw 3.2.x or older)", CDTL3.noticeVersion == "3.3")
 local function newer(prev)
 	g.previousVersion = prev
