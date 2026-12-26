@@ -67,6 +67,15 @@ for _, c in ipairs(cases) do
 end
 
 if FLAVOR == "forever" then
+	-- Forever's December 2026 hotfixes: Volley 30 s (was none), Lightning Mastery 2 min (was 3)
+	asClass("HUNTER")
+	for _, id in ipairs({ 1510, 14294, 14295 }) do
+		local s = find(id)
+		check("Volley " .. id .. " has its 30 s cooldown", s and s.bCD, 30000)
+	end
+	asClass("SHAMAN")
+	local lm = find(16166)
+	check("Lightning Mastery has its 2 min cooldown", lm and lm.bCD, 120000)
 	asClass("PALADIN")
 	for _, id in ipairs({ 633, 2800, 10310 }) do
 		local s = find(id)

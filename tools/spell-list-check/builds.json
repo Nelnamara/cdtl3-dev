@@ -4,7 +4,7 @@
 			"key": "era",
 			"name": "Classic Era",
 			"interface": 11509,
-			"build": "1.15.9.70576",
+			"build": "1.15.9.71313",
 			"classes": ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"],
 			"extraTables": ["TalentTab"]
 		},
@@ -12,7 +12,7 @@
 			"key": "forever",
 			"name": "WoW: Forever",
 			"interface": 16001,
-			"build": "1.60.1.71139",
+			"build": "1.60.1.71619",
 			"classes": ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"],
 			"extraTables": ["TalentTab", "TraitDefinition"]
 		},
@@ -20,7 +20,7 @@
 			"key": "tbc",
 			"name": "TBC Anniversary",
 			"interface": 20506,
-			"build": "2.5.6.70577",
+			"build": "2.5.6.71321",
 			"classes": ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"],
 			"extraTables": ["TalentTab"]
 		},
@@ -28,15 +28,15 @@
 			"key": "mop",
 			"name": "MoP Classic",
 			"interface": 50504,
-			"build": "5.5.4.70631",
+			"build": "5.5.4.71317",
 			"classes": ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID", "DEATHKNIGHT", "MONK"],
 			"extraTables": ["TalentTab", "SpecializationSpells", "ChrSpecialization"]
 		},
 		{
 			"key": "retail",
 			"name": "Retail",
-			"interface": 120105,
-			"build": "12.1.5.70783",
+			"interface": 120107,
+			"build": "12.1.7.71586",
 			"classes": ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID", "DEATHKNIGHT", "MONK", "DEMONHUNTER", "EVOKER"],
 			"extraTables": ["SpecializationSpells", "ChrSpecialization", "TraitDefinition", "PvpTalent"]
 		}
