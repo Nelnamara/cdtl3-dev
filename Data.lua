@@ -3051,9 +3051,9 @@ private.foreverChanges = {
 	[14289] = DROP,	-- Multi-Shot (3)
 	[14290] = DROP,	-- Multi-Shot (4)
 	[25294] = DROP,	-- Multi-Shot (5)
-	[1510] = { bCD = 0 },	-- Volley (1)
-	[14294] = { bCD = 0 },	-- Volley (2)
-	[14295] = { bCD = 0 },	-- Volley (3)
+	[1510] = { bCD = 30000 },	-- Volley (1)
+	[14294] = { bCD = 30000 },	-- Volley (2)
+	[14295] = { bCD = 30000 },	-- Volley (3)
 	[19386] = DROP,	-- Wyvern Sting (1)
 	[24132] = DROP,	-- Wyvern Sting (2)
 	[24133] = DROP,	-- Wyvern Sting (3)
@@ -3081,7 +3081,7 @@ private.foreverChanges = {
 	[6346] = { bCD = 180000 },	-- Fear Ward
 	[15286] = { bCD = 30000 },	-- Vampiric Embrace
 	-- Shaman
-	[16166] = { name = "Lightning Mastery", oaf = false },	-- Elemental Mastery
+	[16166] = { name = "Lightning Mastery", bCD = 120000, oaf = false },	-- Elemental Mastery
 	[1535] = DROP,	-- Fire Nova Totem (1)
 	[8498] = DROP,	-- Fire Nova Totem (2)
 	[8499] = DROP,	-- Fire Nova Totem (3)

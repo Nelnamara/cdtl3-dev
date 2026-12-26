@@ -1,5 +1,10 @@
 # CooldownTimeline 3
 
+## v3.3.3
+
+- Retail: marked for 12.1.7, so it's no longer listed as out of date
+- WoW: Forever: the built-in spell list has the new cooldowns: Volley 30 seconds, Lightning Mastery 2 minutes
+
 ## v3.3.2
 
 - WoW: Forever: a cooldown no longer shows Ready a second after you use it once you've learned a higher rank of the spell (Shank Rank 2 was the first report). Forever's new ranked spells keep a separate cooldown per rank, and CDTL3 kept asking about the rank it first saw. A spell's timer now follows the rank you cast, and the right rank is picked up again the first time you use it after updating. If you set Custom CD Time on such a spell as a workaround, you can turn it off again
